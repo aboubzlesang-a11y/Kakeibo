@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Assistant Kakeibo Intelligent</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-top: 25px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+            font-size: 14px;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+            background-color: #fff;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background-color: #27ae60;
+        }
+
+        button.btn-coach {
+            background-color: #3498db;
+        }
+
+        button.btn-coach:hover {
+            background-color: #2980b9;
+        }
+
+        button.btn-clear {
+            background-color: #e74c3c;
+            margin-top: 15px;
+            font-size: 14px;
+            padding: 8px;
+        }
+
+        button.btn-clear:hover {
+            background-color: #c0392b;
+        }
+
+        .results,
+        .coach-output,
+        .history-block {
+            margin-top: 20px;
+            background-color: #fdfefe;
+            border: 1px solid #eaecee;
+            border-radius: 8px;
+            padding: 15px;
+            display: none;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f2f4f4;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .amount {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .epargne {
+            color: #2980b9;
+        }
+
+        .loisirs {
+            color: #e67e22;
+        }
+
+        .culture {
+            color: #9b59b6;
+        }
+
+        .imprevus {
+            color: #95a5a6;
+        }
+
+        .verdict {
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .verdict.attendre {
+            background-color: #fadbd8;
+            color: #78281f;
+        }
+
+        .verdict.valide {
+            background-color: #d4efdf;
+            color: #145a32;
+        }
+
+        /* Style des conseils */
+        .tips-box {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #ebf5fb;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+
+        .history-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            font-size: 13px;
+            padding: 10px;
+            border-bottom: 1px solid #ecf0f1;
+            color: #555;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-date {
+            font-weight: bold;
+            color: #7f8c8d;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Mon Assistant Kakeibo 🇯🇵</h1>
+        <p class="subtitle">Calculateur, Coach Interactif & Conseils Aléatoires</p>
+
+        <!-- SECTION 1 : REVENU -->
+        <h2>1. Répartir mes gains</h2>
+        <div class="input-group">
+            <label for="revenu">Combien as-tu reçu (€) ?</label>
+            <input type="number" id="revenu" placeholder="Ex: 50, 100">
+        </div>
+        <button onclick="calculerKakeibo()">Calculer les enveloppes</button>
+
+        <div class="results" id="resultsBlock">
+            <div class="result-item"><span>💰 Épargne Projets (40%) :</span><span class="amount epargne"
+                    id="resEpargne">0 €</span></div>
+            <div class="result-item"><span>🍿 Loisirs & Sorties (40%) :</span><span class="amount loisirs"
+                    id="resLoisirs">0 €</span></div>
+            <div class="result-item"><span>📚 Culture & Passions (10%) :</span><span class="amount culture"
+                    id="resCulture">0 €</span></div>
+            <div class="result-item"><span>⚠️ Cadeaux & Imprévus (10%) :</span><span class="amount imprevus"
+                    id="resImprevus">0 €</span></div>
+            <div class="tips-box" id="budgetTip"></div>
+        </div>
+
+        <!-- SECTION 2 : L'ENVIE -->
+        <h2>2. Analyser une envie d'achat</h2>
+        <div class="input-group">
+            <label for="objet">Quel est l'objet de ton envie ?</label>
+            <input type="text" id="objet" placeholder="Ex: Nouveau sweat, Skin...">
+        </div>
+        <div class="input-group">
+            <label for="prix">Combien coûte-t-il (€) ?</label>
+            <input type="number" id="prix" placeholder="Ex: 45">
+        </div>
+        <div class="input-group">
+            <label for="raison">Pourquoi veux-tu l'acheter tout de suite ?</label>
+            <select id="raison">
+                <option value="besoin">J'en ai vraiment besoin pour les cours/travailler</option>
+                <option value="ennui">Je m'ennuie ou je veux me remonter le moral</option>
+                <option value="hype">Tout le monde l'a / C'est la mode</option>
+                <option value="plaisir">C'est une passion importante pour moi</option>
+            </select>
+        </div>
+        <button class="btn-coach" onclick="analyserEnvie()">Consulter le Coach Kakeibo</button>
+
+        <div class="coach-output" id="coachBlock">
+            <div id="verdictBox" class="verdict"></div>
+            <p id="coachConseil"></p>
+            <div class="tips-box" id="coachTip"></div>
+        </div>
+
+        <!-- SECTION 3 : HISTORIQUE -->
+        <h2>3. Mon Historique de Consultation</h2>
+        <div class="history-block" id="historyBlock">
+            <ul class="history-list" id="historyList"></ul>
+            <button class="btn-clear" onclick="viderHistorique()">Effacer l'historique</button>
+        </div>
+    </div>
+
+    <script>
+        // Liste de 20 conseils Kakeibo uniques, utiles et variés
+        const conseilsKakeibo = [
+            "💡 <strong>Conseil :</strong> Évite d'enregistrer ta carte bancaire sur ton téléphone ou sur Amazon. Devoir retaper les numéros crée une 'friction' qui te laisse le temps de réfléchir.",
+            "💡 <strong>Conseil :</strong> Applique la règle des 30 jours pour tes grosses envies. Écris l'objet sur un papier, attends un mois, et regarde si tu le veux toujours.",
+            "💡 <strong>Conseil :</strong> Ne confonds pas la valeur d'un objet avec son prix. Un objet pas cher mais inutile reste une perte d'argent.",
+            "💡 <strong>Conseil :</strong> Essaie la méthode des enveloppes : retire ton budget loisirs en argent liquide. Voir les billets disparaître fait réaliser la valeur des choses.",
+            "💡 <strong>Conseil :</strong> Nettoie et prends soin de ce que tu as déjà (tes chaussures, ton téléphone). Le concept japonais du 'Monozukuri' apprend à aimer ses possessions.",
+            "💡 <strong>Conseil :</strong> Avant d'acheter, calcule le prix en 'heures de travail' ou en 'argent de poche hebdomadaire' pour voir ce que ça représente vraiment.",
+            "💡 <strong>Conseil :</strong> Acheter pour soigner l'ennui ne marche jamais. Si tu t'ennuies, sors faire un tour, va courir ou appelle un pote, c'est gratuit.",
+            "💡 <strong>Conseil :</strong> Chaque euro mis de côté dès ton âge est un 'petit travailleur' qui va fructifier pour te payer ta liberté plus tard !",
+            "💡 <strong>Conseil :</strong> Fais attention aux petits abonnements ou micro-transactions (jeux vidéos, apps). Mis bout à bout, ils vident ton budget en secret.",
+            "💡 <strong>Conseil :</strong> La richesse ne dépend pas de ce que tu gagnes, mais de l'écart que tu réussis à garder entre tes gains et tes dépenses.",
+            "💡 <strong>Conseil :</strong> Remplir un carnet à la main (ou utiliser cette app régulièrement) te rend conscient. Le patient ne meurt pas si on vérifie sa santé tous les jours !",
+            "💡 <strong>Conseil :</strong> Si tu craques pour une promo, demande-toi : 'Est-ce que j'aurais acheté cet objet s'il était à son prix normal ?'. Si non, laisse-le.",
+            "💡 <strong>Conseil :</strong> Investir dans un livre, une formation ou du matériel pour une passion n'est jamais du gaspillage, c'est du développement personnel.",
+            "💡 <strong>Conseil :</strong> Ne laisse pas le marketing décider pour toi. Les pubs sont faites pour te rendre insatisfait de ce que tu as déjà.",
+            "💡 <strong>Conseil :</strong> Sépare ton argent dès que tu le reçois. Si tu laisses tout sur le même compte, ton cerveau croira que tu es plus riche que tu ne l'es.",
+            "💡 <strong>Conseil :</strong> Les expériences (voyages, moments partagés) rendent plus heureux à long terme que les objets matériels qui finissent par prendre la poussière.",
+            "💡 <strong>Conseil :</strong> Quand tu as envie d'acheter un gadget, ferme les yeux et imagine qu'on te propose l'objet dans une main, et sa valeur en billets dans l'autre. Tu prends quoi ?",
+            "💡 <strong>Conseil :</strong> Crée-toi une tirelire physique ou un sous-compte intouchable nommé 'PROJETS'. Ne pioche jamais dedans pour des bêtises.",
+            "💡 <strong>Conseil :</strong> Fais une liste précise avant de faire les magasins ou les courses, et tiens-toi s'y rigoureusement. Pas de déviation !",
+            "💡 <strong>Conseil :</strong> Apprendre à dire 'non' à une impulsion d'achat immédiate est la plus grande preuve de discipline et de maturité financière."
+        ];
+
+        function genererConseilAleatoire() {
+            const index = Math.floor(Math.random() * conseilsKakeibo.length);
+            return conseilsKakeibo[index];
+        }
+
+        document.addEventListener("DOMContentLoaded", afficherHistorique);
+
+        function obtenirDateDuJour() {
+            const maintenant = new Date();
+            return maintenant.toLocaleDateString('fr-FR') + " à " + maintenant.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // 1. Calcul Kakeibo
+        function calculerKakeibo() {
+            const revenu = parseFloat(document.getElementById('revenu').value);
+            if (isNaN(revenu) || revenu <= 0) {
+                alert("Entre un montant valide.");
+                return;
+            }
+
+            document.getElementById('resEpargne').innerText = (revenu * 0.4).toFixed(2) + " €";
+            document.getElementById('resLoisirs').innerText = (revenu * 0.4).toFixed(2) + " €";
+            document.getElementById('resCulture').innerText = (revenu * 0.1).toFixed(2) + " €";
+            document.getElementById('resImprevus').innerText = (revenu * 0.1).toFixed(2) + " €";
+
+            const conseil = genererConseilAleatoire();
+            document.getElementById('budgetTip').innerHTML = conseil;
+            document.getElementById('resultsBlock').style.display = 'block';
+
+            ajouterAHRistorique(`Budget calculé : +<strong>${revenu.toFixed(2)} €</strong>. <br><small>${conseil}</small>`);
+        }
+
+        // 2. Analyse Envie
+        function analyserEnvie() {
+            const objet = document.getElementById('objet').value.trim();
+            const prix = parseFloat(document.getElementById('prix').value);
+            const raison = document.getElementById('raison').value;
+
+            if (!objet || isNaN(prix) || prix <= 0) {
+                alert("Remplis le nom et le prix.");
+                return;
+            }
+
+            const verdictBox = document.getElementById('verdictBox');
+            const coachConseil = document.getElementById('coachConseil');
+            let message = "";
+            let statutHistorique = "";
+
+            if (raison === "ennui" || raison === "hype") {
+                verdictBox.className = "verdict attendre";
+                verdictBox.innerText = "🛑 ACHAT IMPULSIF DÉTECTÉ !";
+                message = `Tu veux acheter <strong>"${objet}"</strong> sous le coup d'une émotion éphémère. Attends 30 jours avant de te décider.`;
+                statutHistorique = `🛑 Envie reportée : <strong>${objet}</strong> (${prix.toFixed(2)} €).`;
+            } else if (raison === "besoin") {
+                verdictBox.className = "verdict valide";
+                verdictBox.innerText = "✅ ACHAT ESSENTIEL VALIDE";
+                message = `Si <strong>"${objet}"</strong> est une vraie nécessité pour tes projets ou tes cours, cet achat est validé.`;
+                statutHistorique = `✅ Besoin validé : <strong>${objet}</strong> (${prix.toFixed(2)} €).`;
+            } else if (raison === "plaisir") {
+                if (prix > 50) {
+                    verdictBox.className = "verdict attendre";
+                    verdictBox.innerText = "⏳ À ANALYSER (SOMME ÉLEVÉE)";
+                    message = `C'est une passion, mais à ${prix.toFixed(2)} €, accorde-toi une semaine de réflexion pour voir s'il vaut son prix.`;
+                    statutHistorique = `⏳ Réflexion (>50€) : <strong>${objet}</strong> (${prix.toFixed(2)} €).`;
+                } else {
+                    verdictBox.className = "verdict valide";
+                    verdictBox.innerText = "👍 PETIT PLAISIR ACCEPTÉ";
+                    message = `À ${prix.toFixed(2)} €, si ton enveloppe Loisirs le permet, fais-toi plaisir sans culpabiliser.`;
+                    statutHistorique = `👍 Petit plaisir : <strong>${objet}</strong> (${prix.toFixed(2)} €).`;
+                }
+            }
+
+            const conseil = genererConseilAleatoire();
+            document.getElementById('coachTip').innerHTML = conseil;
+            coachConseil.innerHTML = message;
+            document.getElementById('coachBlock').style.display = 'block';
+
+            ajouterAHRistorique(`${statutHistorique} <br><small>${conseil}</small>`);
+        }
+
+        // --- HISTORIQUE ---
+        function ajouterAHRistorique(texte) {
+            let historique = JSON.parse(localStorage.getItem("kakeiboHistory")) || [];
+            const element = { date: obtenirDateDuJour(), texte: texte };
+            historique.unshift(element);
+            localStorage.setItem("kakeiboHistory", JSON.stringify(historique));
+            afficherHistorique();
+        }
+
+        function afficherHistorique() {
+            let historique = JSON.parse(localStorage.getItem("kakeiboHistory")) || [];
+            const listContainer = document.getElementById("historyList");
+            const blockContainer = document.getElementById("historyBlock");
+
+            listContainer.innerHTML = "";
+            if (historique.length > 0) {
+                blockContainer.style.display = "block";
+                historique.forEach(item => {
+                    const li = document.createElement("li");
+                    li.className = "history-item";
+                    li.innerHTML = `<span class="history-date">[${item.date}]</span><br>${item.texte}`;
+                    listContainer.appendChild(li);
+                });
+            } else {
+                blockContainer.style.display = "none";
+            }
+        }
+
+        function viderHistorique() {
+            if (confirm("Effacer tout ton historique ?")) {
+                localStorage.removeItem("kakeiboHistory");
+                afficherHistorique();
+            }
+        }
+    </script>
+</body>
+
+</html>
