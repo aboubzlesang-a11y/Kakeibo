@@ -87,12 +87,6 @@
             border: 1px solid rgba(16, 185, 129, 0.3);
         }
 
-        .discipline-points {
-            font-weight: 400;
-            opacity: 0.85;
-            font-size: 12px;
-        }
-
         h2 {
             font-size: 18px;
             color: #cbd5e1;
@@ -168,20 +162,6 @@
             transform: translateY(-1px);
         }
 
-        button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        button:focus-visible,
-        input:focus-visible,
-        select:focus-visible,
-        .countdown:focus-visible {
-            outline: 2px solid var(--accent-sky);
-            outline-offset: 2px;
-        }
-
         /* Enveloppes & Visualisation */
         .envelopes-container {
             background-color: #0f172a;
@@ -219,12 +199,6 @@
             font-weight: bold;
         }
 
-        .envelope-card .env-pct {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
         /* Graphique SVG */
         .chart-section {
             display: flex;
@@ -237,11 +211,6 @@
             transform: rotate(-90deg);
         }
 
-        .loading-text {
-            opacity: 0.6;
-            font-style: italic;
-        }
-
         /* Gestion des abonnements */
         .sub-card {
             background-color: #0f172a;
@@ -252,18 +221,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-        }
-
-        .abo-total {
-            font-size: 12px;
-            color: var(--text-muted);
-            text-align: right;
-            margin-top: 4px;
-            padding-right: 4px;
-        }
-
-        .abo-total strong {
-            color: #fbbf24;
         }
 
         /* Défis */
@@ -299,13 +256,6 @@
             border: 1px solid rgba(16, 185, 129, 0.3);
         }
 
-        .challenge-reset-note {
-            font-size: 10px;
-            color: var(--text-muted);
-            margin-top: 10px;
-            text-align: center;
-        }
-
         /* Objectifs d'Épargne Tirelire */
         .piggy-bank {
             background-color: #1e1b4b;
@@ -332,35 +282,6 @@
             transition: width 0.5s ease;
         }
 
-        /* Coach & conseil du jour */
-        .tip-box {
-            background-color: var(--accent-sky-light);
-            border: 1.5px solid rgba(56, 189, 248, 0.3);
-            border-radius: 14px;
-            padding: 14px 16px;
-            margin-top: 15px;
-            font-size: 13px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .tip-box span {
-            color: #e0f2fe;
-        }
-
-        .tip-refresh {
-            background: transparent;
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            color: var(--accent-sky);
-            width: auto;
-            padding: 6px 10px;
-            font-size: 11px;
-            border-radius: 8px;
-            flex-shrink: 0;
-        }
-
         /* 30 Days Wishlist */
         .wishlist-section {
             background-color: var(--accent-cherry-light);
@@ -381,7 +302,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
         }
 
         .countdown {
@@ -392,12 +312,6 @@
             font-weight: bold;
             font-size: 11px;
             cursor: pointer;
-            white-space: nowrap;
-            border: none;
-        }
-
-        .countdown.waiting {
-            background-color: #475569;
         }
 
         /* Historique & Outils */
@@ -454,14 +368,6 @@
         .btn-danger:hover {
             background-color: rgba(239, 68, 68, 0.25);
         }
-
-        .save-status {
-            font-size: 11px;
-            color: var(--text-muted);
-            text-align: center;
-            margin-top: 10px;
-            min-height: 14px;
-        }
     </style>
 </head>
 
@@ -484,20 +390,19 @@
                 <circle class="donut-ring" cx="21" cy="21" r="15.915" fill="transparent" stroke="#334155"
                     stroke-width="4.5"></circle>
 
-                <!-- Segments de couleur : initialisés à 0, remplis par updateUI() une fois l'état chargé -->
+                <!-- Segments de couleur -->
                 <circle id="segEpargne" class="donut-segment" cx="21" cy="21" r="15.915" fill="transparent"
-                    stroke="#38bdf8" stroke-width="4.5" stroke-dasharray="0 100" stroke-dashoffset="100"></circle>
+                    stroke="#38bdf8" stroke-width="4.5" stroke-dasharray="25 75" stroke-dashoffset="100"></circle>
                 <circle id="segLoisirs" class="donut-segment" cx="21" cy="21" r="15.915" fill="transparent"
-                    stroke="#fbbf24" stroke-width="4.5" stroke-dasharray="0 100" stroke-dashoffset="100"></circle>
+                    stroke="#fbbf24" stroke-width="4.5" stroke-dasharray="25 75" stroke-dashoffset="75"></circle>
                 <circle id="segCulture" class="donut-segment" cx="21" cy="21" r="15.915" fill="transparent"
-                    stroke="#c084fc" stroke-width="4.5" stroke-dasharray="0 100" stroke-dashoffset="100"></circle>
+                    stroke="#c084fc" stroke-width="4.5" stroke-dasharray="25 75" stroke-dashoffset="50"></circle>
                 <circle id="segImprevus" class="donut-segment" cx="21" cy="21" r="15.915" fill="transparent"
-                    stroke="#94a3b8" stroke-width="4.5" stroke-dasharray="0 100" stroke-dashoffset="100"></circle>
+                    stroke="#94a3b8" stroke-width="4.5" stroke-dasharray="25 75" stroke-dashoffset="25"></circle>
             </svg>
             <div style="margin-left: 25px;">
                 <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 4px;">Solde total :</div>
-                <div style="font-size: 26px; font-weight: bold; color: #ffffff;" id="soldeTotalActuel"
-                    class="loading-text">Chargement…</div>
+                <div style="font-size: 26px; font-weight: bold; color: #ffffff;" id="soldeTotalActuel">0.00 €</div>
             </div>
         </div>
 
@@ -505,23 +410,19 @@
             <div class="envelopes-grid">
                 <div class="envelope-card">
                     <div class="env-title">🎯 Épargne (40%)</div>
-                    <div class="env-value" style="color: var(--accent-sky);" id="valEpargne">0,00 €</div>
-                    <div class="env-pct" id="pctEpargneLabel"></div>
+                    <div class="env-value" style="color: var(--accent-sky);" id="valEpargne">0.00 €</div>
                 </div>
                 <div class="envelope-card">
                     <div class="env-title">🍿 Loisirs (40%)</div>
-                    <div class="env-value" style="color: #fbbf24;" id="valLoisirs">0,00 €</div>
-                    <div class="env-pct" id="pctLoisirsLabel"></div>
+                    <div class="env-value" style="color: #fbbf24;" id="valLoisirs">0.00 €</div>
                 </div>
                 <div class="envelope-card">
                     <div class="env-title">📚 Culture (10%)</div>
-                    <div class="env-value" style="color: #c084fc;" id="valCulture">0,00 €</div>
-                    <div class="env-pct" id="pctCultureLabel"></div>
+                    <div class="env-value" style="color: #c084fc;" id="valCulture">0.00 €</div>
                 </div>
                 <div class="envelope-card">
                     <div class="env-title">🎁 Imprévus (10%)</div>
-                    <div class="env-value" style="color: #94a3b8;" id="valImprevus">0,00 €</div>
-                    <div class="env-pct" id="pctImprevusLabel"></div>
+                    <div class="env-value" style="color: #94a3b8;" id="valImprevus">0.00 €</div>
                 </div>
             </div>
 
@@ -529,7 +430,7 @@
             <div class="grid-inputs">
                 <div class="input-group">
                     <label for="montantTransaction">Montant (€) :</label>
-                    <input type="number" id="montantTransaction" placeholder="Ex: 25" min="0.01" step="any">
+                    <input type="number" id="montantTransaction" placeholder="Ex: 25" min="0.1" step="any">
                 </div>
                 <div class="input-group">
                     <label for="typeCible">Cible :</label>
@@ -542,7 +443,7 @@
                     </select>
                 </div>
             </div>
-            <button id="btnTransaction" onclick="validerTransaction()">Appliquer l'opération</button>
+            <button onclick="validerTransaction()">Appliquer l'opération</button>
         </div>
 
         <!-- SECTION 2 : TIRELIRE OBJECTIF PROJET -->
@@ -551,17 +452,17 @@
             <div class="grid-inputs">
                 <div class="input-group">
                     <label for="nomProjet">Nom du projet (ex: Permis) :</label>
-                    <input type="text" id="nomProjet" value="Mon super projet" maxlength="60">
+                    <input type="text" id="nomProjet" value="Mon super projet">
                 </div>
                 <div class="input-group">
                     <label for="cibleProjet">Montant cible (€) :</label>
-                    <input type="number" id="cibleProjet" value="200" min="1" step="any">
+                    <input type="number" id="cibleProjet" value="200" min="1">
                 </div>
             </div>
             <div
                 style="font-weight: 600; font-size: 14px; margin-top: 10px; display: flex; justify-content: space-between;">
                 <span id="labelProjet">Mon super projet</span>
-                <span><strong id="actuelProjet">0,00</strong> / <strong id="totalProjet">200,00</strong> €</span>
+                <span><strong id="actuelProjet">0.00</strong> / <strong id="totalProjet">200.00</strong> €</span>
             </div>
             <div class="progress-container">
                 <div class="progress-bar" id="projetProgressBar"></div>
@@ -584,7 +485,6 @@
                 <button class="challenge-btn" id="btnDefiMini" onclick="validerDefi('mini')">+10 Pts Discipline</button>
             </div>
         </div>
-        <div class="challenge-reset-note">Les défis se réinitialisent chaque jour.</div>
 
         <!-- SECTION 4 : GESTIONNAIRE D'ABONNEMENTS -->
         <h2>📅 4. Mes Abonnements Récurrents</h2>
@@ -593,17 +493,16 @@
             <div class="grid-inputs" style="margin-bottom: 12px;">
                 <div class="input-group">
                     <label for="nomAbo">Nom de l'abonnement :</label>
-                    <input type="text" id="nomAbo" placeholder="Spotify, Netflix, Mobile..." maxlength="40">
+                    <input type="text" id="nomAbo" placeholder="Spotify, Netflix, Mobile...">
                 </div>
                 <div class="input-group">
                     <label for="prixAbo">Tarif Mensuel (€) :</label>
-                    <input type="number" id="prixAbo" placeholder="9.99" min="0.01" step="any">
+                    <input type="number" id="prixAbo" placeholder="9.99" min="1" step="any">
                 </div>
             </div>
             <button class="btn-secondary" style="padding: 10px; margin-bottom: 15px;"
                 onclick="ajouterAbonnement()">Ajouter l'abonnement</button>
             <div id="listeAbonnements"></div>
-            <div class="abo-total" id="aboTotal"></div>
         </div>
 
         <!-- SECTION 5 : LE COACH ET LA WISHLIST (30 JOURS) -->
@@ -611,11 +510,11 @@
         <div class="grid-inputs">
             <div class="input-group">
                 <label for="objet">Objet convoité :</label>
-                <input type="text" id="objet" placeholder="Sweat, Jeu vidéo..." maxlength="60">
+                <input type="text" id="objet" placeholder="Sweat, Jeu vidéo...">
             </div>
             <div class="input-group">
                 <label for="prix">Prix (€) :</label>
-                <input type="number" id="prix" placeholder="Ex: 60" min="0.01" step="any">
+                <input type="number" id="prix" placeholder="Ex: 60" min="1">
             </div>
             <div class="input-group full-width">
                 <label for="raison">Pourquoi cet achat ?</label>
@@ -628,11 +527,6 @@
         </div>
         <button style="background-color: var(--accent-sky); color: #0f172a;" onclick="analyserAchat()">Interroger le
             Coach Kakeibo</button>
-
-        <div class="tip-box">
-            <span id="conseilTexte">Conseil du jour : clique sur "Nouveau conseil" pour un rappel du Coach.</span>
-            <button class="tip-refresh" onclick="nouveauConseil()">Nouveau conseil</button>
-        </div>
 
         <!-- Liste d'attente active des 30 jours (Wishlist) -->
         <div class="wishlist-section" id="wishlistBlock">
@@ -650,13 +544,10 @@
                 <button class="btn-danger" onclick="reinitialiserApp()">🗑️ Vider</button>
             </div>
         </div>
-        <div class="save-status" id="saveStatus"></div>
     </div>
 
     <script>
-        // =========================================================================
-        // CONSEILS DU COACH — utilisés désormais dans la section 5 (tip-box + achats)
-        // =========================================================================
+        // --- CONSEILS DU COACH ---
         const conseils = [
             "Évite d'enregistrer ta carte bancaire sur tes apps. Recopier les chiffres crée un obstacle bénéfique contre l'impulsion d'achat.",
             "Chaque euro mis de côté te donne le choix et de la liberté pour ton avenir.",
@@ -665,182 +556,108 @@
             "Prends soin de tes possessions actuelles. C'est le concept du 'Monozukuri' japonais."
         ];
 
-        // =========================================================================
-        // ÉTAT PAR DÉFAUT — fonction plutôt que littéral, pour merge propre au chargement
-        // =========================================================================
-        function defaultState() {
-            return {
-                comptes: { epargne: 0, loisirs: 0, culture: 0, imprevus: 0 },
-                disciplinePoints: 0,
-                projet: { nom: "Mon super projet", cible: 200 },
-                wishlist: [],       // { nom, prix, dateAdded }
-                abonnements: [],    // { nom, prix }
-                defisDuJour: { zeroDepense: false, miniEpargne: false },
-                lastChallengeReset: null, // "YYYY-MM-DD"
-                logs: []
-            };
-        }
+        // --- ETAT DE L'APPLICATION ---
+        let state = {
+            comptes: {
+                epargne: 0,
+                loisirs: 0,
+                culture: 0,
+                imprevus: 0
+            },
+            disciplinePoints: 0,
+            projet: {
+                nom: "Mon super projet",
+                cible: 200
+            },
+            wishlist: [],
+            abonnements: [],
+            defisDuJour: {
+                zeroDepense: false,
+                miniEpargne: false
+            },
+            logs: []
+        };
 
-        let state = defaultState();
-        const STORAGE_KEY = "kakeibo_ultimate_state";
-
-        // =========================================================================
-        // UTILITAIRES
-        // =========================================================================
-        function escapeHtml(str) {
-            const div = document.createElement("div");
-            div.textContent = String(str);
-            return div.innerHTML;
-        }
-
-        function formatEuro(n) {
-            return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n || 0);
-        }
-
-        function todayKey() {
-            const d = new Date();
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-        }
-
-        // Fusionne un état chargé (potentiellement incomplet ou d'une version antérieure)
-        // avec la structure par défaut, pour ne jamais planter sur un champ manquant.
-        function mergeWithDefaults(loaded) {
-            const base = defaultState();
-            if (!loaded || typeof loaded !== "object") return base;
-            return {
-                comptes: { ...base.comptes, ...(loaded.comptes || {}) },
-                disciplinePoints: typeof loaded.disciplinePoints === "number" ? loaded.disciplinePoints : 0,
-                projet: { ...base.projet, ...(loaded.projet || {}) },
-                wishlist: Array.isArray(loaded.wishlist)
-                    ? loaded.wishlist.map(item => ({
-                        nom: item.nom || "Objet",
-                        prix: typeof item.prix === "number" ? item.prix : parseFloat(item.prix) || 0,
-                        dateAdded: item.dateAdded || Date.now() // items d'avant cette mise à jour : traités comme ajoutés aujourd'hui
-                    }))
-                    : [],
-                abonnements: Array.isArray(loaded.abonnements)
-                    ? loaded.abonnements.map(a => ({ nom: a.nom || "Abonnement", prix: typeof a.prix === "number" ? a.prix : parseFloat(a.prix) || 0 }))
-                    : [],
-                defisDuJour: { ...base.defisDuJour, ...(loaded.defisDuJour || {}) },
-                lastChallengeReset: loaded.lastChallengeReset || null,
-                logs: Array.isArray(loaded.logs) ? loaded.logs : []
-            };
-        }
-
-        // Réinitialise les défis si on a changé de jour depuis la dernière visite.
-        function checkDailyReset() {
-            const today = todayKey();
-            if (state.lastChallengeReset !== today) {
-                state.defisDuJour = { zeroDepense: false, miniEpargne: false };
-                state.lastChallengeReset = today;
-                return true;
+        // --- CHARGEMENT ---
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedState = localStorage.getItem("kakeibo_ultimate_state");
+            if (savedState) {
+                state = JSON.parse(savedState);
             }
-            return false;
-        }
+            updateUI();
+        });
 
-        // =========================================================================
-        // PERSISTANCE (window.storage — remplace localStorage, non disponible ici)
-        // =========================================================================
-        async function loadState() {
-            const statusEl = document.getElementById("saveStatus");
-            try {
-                const result = await window.storage.get(STORAGE_KEY, false);
-                state = mergeWithDefaults(result ? JSON.parse(result.value) : null);
-            } catch (err) {
-                // Clé absente au premier lancement, ou erreur réseau : on démarre avec l'état par défaut.
-                state = defaultState();
-            }
-            checkDailyReset();
+        function saveState() {
+            localStorage.setItem("kakeibo_ultimate_state", JSON.stringify(state));
             updateUI();
         }
 
-        async function saveState() {
-            checkDailyReset();
-            updateUI();
-            const statusEl = document.getElementById("saveStatus");
-            try {
-                const result = await window.storage.set(STORAGE_KEY, JSON.stringify(state), false);
-                if (!result) throw new Error("Échec de l'enregistrement");
-                if (statusEl) { statusEl.textContent = ""; }
-            } catch (err) {
-                if (statusEl) { statusEl.textContent = "⚠️ Sauvegarde impossible pour le moment — réessaie dans un instant."; }
-            }
-        }
-
-        document.addEventListener("DOMContentLoaded", loadState);
-
-        // =========================================================================
-        // INTERFACE (UI)
-        // =========================================================================
+        // --- INTERFACE (UI) ---
         function updateUI() {
             // Totaux
             const total = state.comptes.epargne + state.comptes.loisirs + state.comptes.culture + state.comptes.imprevus;
-            document.getElementById("soldeTotalActuel").classList.remove("loading-text");
-            document.getElementById("soldeTotalActuel").innerText = formatEuro(total);
+            document.getElementById("soldeTotalActuel").innerText = total.toFixed(2) + " €";
 
             // Enveloppes
-            document.getElementById("valEpargne").innerText = formatEuro(state.comptes.epargne);
-            document.getElementById("valLoisirs").innerText = formatEuro(state.comptes.loisirs);
-            document.getElementById("valCulture").innerText = formatEuro(state.comptes.culture);
-            document.getElementById("valImprevus").innerText = formatEuro(state.comptes.imprevus);
+            document.getElementById("valEpargne").innerText = state.comptes.epargne.toFixed(2) + " €";
+            document.getElementById("valLoisirs").innerText = state.comptes.loisirs.toFixed(2) + " €";
+            document.getElementById("valCulture").innerText = state.comptes.culture.toFixed(2) + " €";
+            document.getElementById("valImprevus").innerText = state.comptes.imprevus.toFixed(2) + " €";
 
             // Graphique Donut SVG Dynamique
-            const pctEpargne = total > 0 ? (state.comptes.epargne / total) * 100 : 0;
-            const pctLoisirs = total > 0 ? (state.comptes.loisirs / total) * 100 : 0;
-            const pctCulture = total > 0 ? (state.comptes.culture / total) * 100 : 0;
-            const pctImprevus = total > 0 ? (state.comptes.imprevus / total) * 100 : 0;
+            if (total > 0) {
+                const pctEpargne = (state.comptes.epargne / total) * 100;
+                const pctLoisirs = (state.comptes.loisirs / total) * 100;
+                const pctCulture = (state.comptes.culture / total) * 100;
+                const pctImprevus = (state.comptes.imprevus / total) * 100;
 
-            document.getElementById("pctEpargneLabel").innerText = total > 0 ? pctEpargne.toFixed(1) + " % du total" : "";
-            document.getElementById("pctLoisirsLabel").innerText = total > 0 ? pctLoisirs.toFixed(1) + " % du total" : "";
-            document.getElementById("pctCultureLabel").innerText = total > 0 ? pctCulture.toFixed(1) + " % du total" : "";
-            document.getElementById("pctImprevusLabel").innerText = total > 0 ? pctImprevus.toFixed(1) + " % du total" : "";
+                // Calculer les dasharrays et offsets
+                document.getElementById("segEpargne").setAttribute("stroke-dasharray", `${pctEpargne} 100`);
+                document.getElementById("segEpargne").setAttribute("stroke-dashoffset", 100);
 
-            document.getElementById("segEpargne").setAttribute("stroke-dasharray", `${pctEpargne} 100`);
-            document.getElementById("segEpargne").setAttribute("stroke-dashoffset", 100);
+                document.getElementById("segLoisirs").setAttribute("stroke-dasharray", `${pctLoisirs} 100`);
+                document.getElementById("segLoisirs").setAttribute("stroke-dashoffset", 100 - pctEpargne);
 
-            document.getElementById("segLoisirs").setAttribute("stroke-dasharray", `${pctLoisirs} 100`);
-            document.getElementById("segLoisirs").setAttribute("stroke-dashoffset", 100 - pctEpargne);
+                document.getElementById("segCulture").setAttribute("stroke-dasharray", `${pctCulture} 100`);
+                document.getElementById("segCulture").setAttribute("stroke-dashoffset", 100 - pctEpargne - pctLoisirs);
 
-            document.getElementById("segCulture").setAttribute("stroke-dasharray", `${pctCulture} 100`);
-            document.getElementById("segCulture").setAttribute("stroke-dashoffset", 100 - pctEpargne - pctLoisirs);
-
-            document.getElementById("segImprevus").setAttribute("stroke-dasharray", `${pctImprevus} 100`);
-            document.getElementById("segImprevus").setAttribute("stroke-dashoffset", 100 - pctEpargne - pctLoisirs - pctCulture);
-
-            // Niveau de discipline (jamais négatif à l'affichage)
-            const points = Math.max(0, state.disciplinePoints);
-            let badge = "🎒 Apprenti Épargnant (Niv. 1)";
-            let badgeBg = "var(--accent-bamboo-light)";
-            let badgeColor = "var(--accent-bamboo)";
-            if (points >= 40 && points < 90) {
-                badge = "🥋 Sage du Budget (Niv. 2)";
-                badgeBg = "var(--accent-sky-light)";
-                badgeColor = "var(--accent-sky)";
-            } else if (points >= 90) {
-                badge = "🌸 Grand Maître Zen (Niv. 3)";
-                badgeBg = "var(--accent-cherry-light)";
-                badgeColor = "var(--accent-cherry)";
+                document.getElementById("segImprevus").setAttribute("stroke-dasharray", `${pctImprevus} 100`);
+                document.getElementById("segImprevus").setAttribute("stroke-dashoffset", 100 - pctEpargne - pctLoisirs - pctCulture);
+            } else {
+                // Tout à zéro par défaut
+                document.getElementById("segEpargne").setAttribute("stroke-dasharray", "0 100");
+                document.getElementById("segLoisirs").setAttribute("stroke-dasharray", "0 100");
+                document.getElementById("segCulture").setAttribute("stroke-dasharray", "0 100");
+                document.getElementById("segImprevus").setAttribute("stroke-dasharray", "0 100");
             }
-            const badgeEl = document.getElementById("disciplineBadge");
-            badgeEl.style.backgroundColor = badgeBg;
-            badgeEl.style.color = badgeColor;
-            badgeEl.innerHTML = `${badge} <span class="discipline-points">(${points} pts)</span>`;
+
+            // Niveau de discipline
+            let badge = "🎒 Apprenti Épargnant (Niv. 1)";
+            if (state.disciplinePoints >= 40 && state.disciplinePoints < 90) {
+                badge = "🥋 Sage du Budget (Niv. 2)";
+                document.getElementById("disciplineBadge").style.backgroundColor = "var(--accent-sky-light)";
+                document.getElementById("disciplineBadge").style.color = "var(--accent-sky)";
+            } else if (state.disciplinePoints >= 90) {
+                badge = "🌸 Grand Maître Zen (Niv. 3)";
+                document.getElementById("disciplineBadge").style.backgroundColor = "var(--accent-cherry-light)";
+                document.getElementById("disciplineBadge").style.color = "var(--accent-cherry)";
+            }
+            document.getElementById("disciplineBadge").innerText = badge;
 
             // Projet
             document.getElementById("nomProjet").value = state.projet.nom;
             document.getElementById("cibleProjet").value = state.projet.cible;
             document.getElementById("labelProjet").innerText = state.projet.nom;
-            document.getElementById("actuelProjet").innerText = state.comptes.epargne.toFixed(2).replace(".", ",");
-            document.getElementById("totalProjet").innerText = state.projet.cible.toFixed(2).replace(".", ",");
+            document.getElementById("actuelProjet").innerText = state.comptes.epargne.toFixed(2);
+            document.getElementById("totalProjet").innerText = state.projet.cible.toFixed(2);
 
-            let pct = state.projet.cible > 0 ? (state.comptes.epargne / state.projet.cible) * 100 : 0;
+            let pct = (state.comptes.epargne / state.projet.cible) * 100;
             if (pct > 100) pct = 100;
-            if (pct < 0) pct = 0;
             document.getElementById("projetProgressBar").style.width = pct + "%";
 
             // Défis boutons
             if (state.defisDuJour.zeroDepense) {
-                document.getElementById("btnDefiZero").innerText = "✓ Validé aujourd'hui";
+                document.getElementById("btnDefiZero").innerText = "✓ Validé";
                 document.getElementById("btnDefiZero").classList.add("completed");
             } else {
                 document.getElementById("btnDefiZero").innerText = "+15 Pts Discipline";
@@ -848,7 +665,7 @@
             }
 
             if (state.defisDuJour.miniEpargne) {
-                document.getElementById("btnDefiMini").innerText = "✓ Validé aujourd'hui";
+                document.getElementById("btnDefiMini").innerText = "✓ Validé";
                 document.getElementById("btnDefiMini").classList.add("completed");
             } else {
                 document.getElementById("btnDefiMini").innerText = "+10 Pts Discipline";
@@ -858,42 +675,33 @@
             // Abonnements
             const listeAbo = document.getElementById("listeAbonnements");
             listeAbo.innerHTML = "";
-            let totalAbo = 0;
             if (state.abonnements && state.abonnements.length > 0) {
                 state.abonnements.forEach((abo, index) => {
-                    totalAbo += abo.prix;
                     listeAbo.innerHTML += `
                         <div class="sub-card">
                             <div>
-                                <strong style="color: #ffffff;">${escapeHtml(abo.nom)}</strong>
-                                <span style="font-size: 12px; color: var(--text-muted); margin-left: 8px;">(${formatEuro(abo.prix)}/mois)</span>
+                                <strong style="color: #ffffff;">${abo.nom}</strong> 
+                                <span style="font-size: 12px; color: var(--text-muted); margin-left: 8px;">(${abo.prix.toFixed(2)}€/mois)</span>
                             </div>
                             <button class="btn-danger" style="width: auto; padding: 4px 10px; font-size: 11px;" onclick="supprimerAbonnement(${index})">Annuler</button>
                         </div>
                     `;
                 });
-                document.getElementById("aboTotal").innerHTML = `Total récurrent : <strong>${formatEuro(totalAbo)}</strong> / mois`;
             } else {
                 listeAbo.innerHTML = "<div style='font-size: 12px; color: var(--text-muted); text-align: center;'>Aucun abonnement en cours</div>";
-                document.getElementById("aboTotal").innerHTML = "";
             }
 
-            // Wishlist (avec vrai décompte des 30 jours)
+            // Wishlist
             const wishlistBlock = document.getElementById("wishlistBlock");
             const wishlistItems = document.getElementById("wishlistItems");
             wishlistItems.innerHTML = "";
             if (state.wishlist.length > 0) {
                 wishlistBlock.style.display = "block";
                 state.wishlist.forEach((item, index) => {
-                    const joursEcoules = Math.floor((Date.now() - item.dateAdded) / 86400000);
-                    const joursRestants = Math.max(0, 30 - joursEcoules);
-                    const pret = joursRestants === 0;
                     wishlistItems.innerHTML += `
                         <div class="wishlist-item">
-                            <span><strong>${escapeHtml(item.nom)}</strong> (${formatEuro(item.prix)})</span>
-                            <button class="countdown ${pret ? "" : "waiting"}" onclick="finaliserSouhait(${index})">
-                                ${pret ? "Terminer le test" : `Encore ${joursRestants} j`}
-                            </button>
+                            <span><strong>${item.nom}</strong> (${item.prix}€)</span>
+                            <span class="countdown" onclick="finaliserSouhait(${index})">Terminer le test (30 j)</span>
                         </div>
                     `;
                 });
@@ -910,7 +718,7 @@
                 state.logs.forEach(log => {
                     historyList.innerHTML += `
                         <li class="history-item">
-                            <span class="history-date">${escapeHtml(log.date)}</span><br>
+                            <span class="history-date">${log.date}</span><br>
                             ${log.texte}
                         </li>
                     `;
@@ -920,11 +728,10 @@
             }
         }
 
-        // --- ENREGISTRER UNE TRACE (le HTML interne est construit par nous ; les valeurs
-        //     utilisateur qui y entrent doivent être échappées AVANT l'appel) ---
-        function logAction(texteHtml) {
+        // --- ENREGISTRER UNE TRACE ---
+        function logAction(texte) {
             const date = new Date().toLocaleDateString('fr-FR') + " " + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-            state.logs.unshift({ date, texte: texteHtml });
+            state.logs.unshift({ date, texte });
             if (state.logs.length > 15) state.logs.pop();
         }
 
@@ -943,7 +750,7 @@
                 state.comptes.loisirs += montant * 0.4;
                 state.comptes.culture += montant * 0.1;
                 state.comptes.imprevus += montant * 0.1;
-                logAction(`Gain de <strong>+${formatEuro(montant)}</strong> réparti avec succès.`);
+                logAction(`Gain de <strong>+${montant.toFixed(2)}€</strong> réparti avec succès.`);
                 state.disciplinePoints += 2;
             } else {
                 const env = operation.split("_")[1]; // epargne, loisirs, etc.
@@ -952,7 +759,7 @@
                     return;
                 }
                 state.comptes[env] -= montant;
-                logAction(`Achat de <strong>-${formatEuro(montant)}</strong> payé depuis l'enveloppe ${env.toUpperCase()}.`);
+                logAction(`Achat de <strong>-${montant.toFixed(2)}€</strong> payé depuis l'enveloppe ${env.toUpperCase()}.`);
             }
 
             document.getElementById("montantTransaction").value = "";
@@ -961,21 +768,9 @@
 
         // --- METTRE A JOUR PROJET ---
         function mettreAJourProjet() {
-            const nomSaisi = document.getElementById("nomProjet").value.trim();
-            const cibleSaisie = parseFloat(document.getElementById("cibleProjet").value);
-
-            if (!nomSaisi) {
-                alert("Le nom du projet ne peut pas être vide.");
-                return;
-            }
-            if (isNaN(cibleSaisie) || cibleSaisie <= 0) {
-                alert("Le montant cible doit être un nombre positif.");
-                return;
-            }
-
-            state.projet.nom = nomSaisi;
-            state.projet.cible = cibleSaisie;
-            logAction(`Objectif mis à jour : <strong>${escapeHtml(nomSaisi)}</strong> (${formatEuro(cibleSaisie)}).`);
+            state.projet.nom = document.getElementById("nomProjet").value;
+            state.projet.cible = parseFloat(document.getElementById("cibleProjet").value) || 200;
+            logAction(`Objectif mis à jour : <strong>${state.projet.nom}</strong> (${state.projet.cible}€).`);
             saveState();
         }
 
@@ -990,7 +785,7 @@
             }
 
             state.abonnements.push({ nom, prix });
-            logAction(`Abonnement ajouté : <strong>${escapeHtml(nom)}</strong> (${formatEuro(prix)}/mois).`);
+            logAction(`Abonnement ajouté : <strong>${nom}</strong> (${prix.toFixed(2)}€/mois).`);
             state.disciplinePoints += 5; // Récompense l'organisation
 
             document.getElementById("nomAbo").value = "";
@@ -1000,16 +795,13 @@
 
         function supprimerAbonnement(index) {
             const abo = state.abonnements[index];
-            if (!abo) return;
-            if (!confirm(`Résilier "${abo.nom}" (${formatEuro(abo.prix)}/mois) ?`)) return;
             state.abonnements.splice(index, 1);
-            logAction(`Abonnement résilié : <strong>${escapeHtml(abo.nom)}</strong>.`);
+            logAction(`Abonnement résilié : <strong>${abo.nom}</strong>.`);
             saveState();
         }
 
         // --- VALIDER UN DEFI ---
         function validerDefi(defi) {
-            checkDailyReset();
             if (defi === "zero") {
                 if (state.defisDuJour.zeroDepense) return;
                 state.defisDuJour.zeroDepense = true;
@@ -1031,12 +823,6 @@
             saveState();
         }
 
-        // --- CONSEIL DU JOUR (utilise enfin le tableau `conseils`) ---
-        function nouveauConseil() {
-            const conseil = conseils[Math.floor(Math.random() * conseils.length)];
-            document.getElementById("conseilTexte").innerText = "Conseil du jour : " + conseil;
-        }
-
         // --- ANALYSE DE L'ACHAT & WISHLIST ---
         function analyserAchat() {
             const objet = document.getElementById("objet").value.trim();
@@ -1050,40 +836,27 @@
 
             if (raison === "coup-de-tete") {
                 alert(`🛑 Achat impulsif suspecté ! Nous ajoutons "${objet}" à ta Liste de Réflexion Active de 30 jours pour protéger ton budget.`);
-                state.wishlist.push({ nom: objet, prix: prix, dateAdded: Date.now() });
+                state.wishlist.push({ nom: objet, prix: prix });
                 state.disciplinePoints += 10;
-                logAction(`Achat compulsif bloqué & mis en attente : <strong>${escapeHtml(objet)}</strong> (${formatEuro(prix)}).`);
-                nouveauConseil();
+                logAction(`Achat compulsif bloqué & mis en attente : <strong>${objet}</strong> (${prix}€).`);
             } else if (raison === "besoin") {
-                alert(`✅ Achat légitime validé pour "${objet}" (${formatEuro(prix)}).`);
-                logAction(`Besoin essentiel validé : <strong>${escapeHtml(objet)}</strong> (${formatEuro(prix)}).`);
+                alert(`✅ Achat légitime validé pour "${objet}" (${prix}€).`);
+                logAction(`Besoin essentiel validé : <strong>${objet}</strong> (${prix}€).`);
             } else {
-                alert(`⏳ Laisse-toi 48h de réflexion avant d'acheter "${objet}" (${formatEuro(prix)}).`);
-                logAction(`Réflexion recommandée : <strong>${escapeHtml(objet)}</strong> (${formatEuro(prix)}).`);
+                alert(`⏳ Laisse-toi 48h de réflexion avant d'acheter "${objet}" (${prix}€).`);
+                logAction(`Réflexion recommandée : <strong>${objet}</strong> (${prix}€).`);
             }
-
-            document.getElementById("objet").value = "";
-            document.getElementById("prix").value = "";
             saveState();
         }
 
         function finaliserSouhait(index) {
             const item = state.wishlist[index];
-            if (!item) return;
-
-            const joursEcoules = Math.floor((Date.now() - item.dateAdded) / 86400000);
-            const joursRestants = Math.max(0, 30 - joursEcoules);
-
-            let question = `Veux-tu toujours acheter "${item.nom}" (${formatEuro(item.prix)}) ?`;
-            if (joursRestants > 0) {
-                question = `Il reste encore ${joursRestants} jour(s) de réflexion sur "${item.nom}". Veux-tu quand même trancher maintenant ?`;
-            }
-            const decision = confirm(question);
+            const decision = confirm(`Veux-tu toujours acheter "${item.nom}" (${item.prix}€) après tes 30 jours de réflexion ?`);
             if (decision) {
-                logAction(`🛍️ Achat finalisé : <strong>${escapeHtml(item.nom)}</strong> (${formatEuro(item.prix)})${joursRestants > 0 ? " — décidé avant la fin des 30 jours" : ""}.`);
+                logAction(`🛍️ Achat finalisé : <strong>${item.nom}</strong> (${item.prix}€).`);
                 state.disciplinePoints -= 5;
             } else {
-                logAction(`🎉 Victoire Kakeibo ! Achat annulé pour <strong>${escapeHtml(item.nom)}</strong>. ${formatEuro(item.prix)} économisés !`);
+                logAction(`🎉 Victoire Kakeibo ! Achat annulé pour <strong>${item.nom}</strong>. ${item.prix}€ économisés !`);
                 state.disciplinePoints += 25; // Super bonus
             }
             state.wishlist.splice(index, 1);
@@ -1091,7 +864,7 @@
         }
 
         function exporterDonnees() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state));
             const downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
             downloadAnchor.setAttribute("download", "kakeibo_ultimate.json");
@@ -1100,16 +873,11 @@
             downloadAnchor.remove();
         }
 
-        async function reinitialiserApp() {
-            if (!confirm("Supprimer tes comptes et réinitialiser ton niveau de discipline ?")) return;
-            try {
-                await window.storage.delete(STORAGE_KEY, false);
-            } catch (err) {
-                // Rien à supprimer ou erreur réseau : on réinitialise quand même l'état local.
+        function reinitialiserApp() {
+            if (confirm("Supprimer tes comptes et réinitialiser ton niveau de discipline ?")) {
+                localStorage.removeItem("kakeibo_ultimate_state");
+                location.reload();
             }
-            state = defaultState();
-            checkDailyReset();
-            updateUI();
         }
     </script>
 </body>
